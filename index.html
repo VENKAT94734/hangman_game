@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hangman — Interactive Arcade Edition</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">TASK 01</span>
+        <h1>HANGMAN</h1>
+      </div>
+
+      <div class="stats" aria-label="Game statistics">
+        <div class="stat-pill">
+          <span class="stat-label">Streak</span>
+          <strong id="streakValue">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Wins</span>
+          <strong id="winsValue">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Lives</span>
+          <strong id="livesValue">6</strong>
+        </div>
+        <button id="soundToggle" class="icon-btn" type="button" aria-pressed="true" title="Toggle sound effects">
+          SFX: ON
+        </button>
+      </div>
+    </header>
+
+    <section class="game-grid">
+      <div class="panel gallows-panel">
+        <div class="panel-header">
+          <span id="hintBadge" class="hint-chip">Hint: Loading...</span>
+          <span id="statusText" class="status-text">Guess a letter</span>
+        </div>
+
+        <svg class="gallows-svg" viewBox="0 0 260 240" role="img" aria-label="Hangman gallows illustration">
+          <!-- Gallows frame -->
+          <line x1="28" y1="220" x2="155" y2="220" class="frame-line" />
+          <line x1="72" y1="220" x2="72" y2="24" class="frame-line" />
+          <line x1="72" y1="24" x2="176" y2="24" class="frame-line" />
+          <line x1="72" y1="58" x2="106" y2="24" class="frame-line" />
+          <line x1="176" y1="24" x2="176" y2="54" class="rope-line" />
+
+          <!-- 6 progressive parts -->
+          <circle id="part-0" cx="176" cy="78" r="24" class="body-part" />
+          <line id="part-1" x1="176" y1="102" x2="176" y2="158" class="body-part" />
+          <line id="part-2" x1="176" y1="118" x2="144" y2="146" class="body-part" />
+          <line id="part-3" x1="176" y1="118" x2="208" y2="146" class="body-part" />
+          <line id="part-4" x1="176" y1="158" x2="150" y2="198" class="body-part" />
+          <line id="part-5" x1="176" y1="158" x2="202" y2="198" class="body-part" />
+        </svg>
+
+        <div class="wrong-letters-row">
+          <span>Missed:</span>
+          <div id="missedLetters" class="missed-list">None</div>
+        </div>
+      </div>
+
+      <div class="panel play-panel">
+        <div id="wordDisplay" class="word-display" aria-live="polite"></div>
+
+        <div id="feedbackBanner" class="feedback-banner" role="status" aria-live="polite">
+          Use your physical keyboard or tap a letter below.
+        </div>
+
+        <div id="keyboard" class="keyboard" role="group" aria-label="Letter keyboard"></div>
+
+        <div class="actions">
+          <button id="newRoundBtn" class="btn btn-primary" type="button">New Word</button>
+          <button id="resetStatsBtn" class="btn btn-ghost" type="button">Reset Stats</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
